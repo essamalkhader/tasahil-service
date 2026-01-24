@@ -3,25 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <title>{% block title %}Tashil Service{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
 </head>
 <body>
 
-  <header>
-    <nav>
-      <a href="{% url 'home' %}">Home</a> |
+  <header class="navbar">
+    <a class="brand" href="{% url 'home' %}">Tashil Service</a>
+
+    <div class="nav-links">
+      <a href="{% url 'home' %}">Home</a>
       <a href="{% url 'about' %}">About</a>
-    </nav>
-    <hr>
+      <a href="{% url 'contact' %}">Contact</a>
+
+    </div>
   </header>
 
-  <main>
+  <main class="container">
     {% block content %}{% endblock %}
   </main>
 
-  <hr>
-  <footer>
-    <small>© {% now "Y" %} Tashil Service</small>
+  <footer class="footer">
+    <div class="container">
+      <small>© {% now "Y" %} Tashil Service</small>
+    </div>
   </footer>
 
 </body>
+
 </html>
